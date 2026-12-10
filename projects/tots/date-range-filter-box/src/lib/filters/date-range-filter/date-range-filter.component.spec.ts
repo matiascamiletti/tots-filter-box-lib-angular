@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TotsItemSelectedFilter } from '@tots/filter-box';
-import * as moment from 'moment';
+import moment from 'moment';
 
 import { TotsDateRangeFilterBoxModule } from '../../date-range-filter-box.module';
 import { TotsDateRangeFilterComponent } from './date-range-filter.component';
