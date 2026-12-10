@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { TotsFilterBaseComponent } from '@tots/filter-box';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Component({
   selector: 'tots-date-range-filter',
