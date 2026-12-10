@@ -19,8 +19,13 @@ export class MultiSelectFilterComponent extends TotsFilterBaseComponent implemen
   }
 
   private initializeSelection() {
-    if (this.item.value) {
-      this.selected = this.item.value;
+    if (!this.item.value) {
+      return;
+    }
+
+    this.selected = this.item.value;
+    // A single selection is an option, not a list, and is not tracked by the search menu
+    if (Array.isArray(this.item.value)) {
       this.configSearchMenu!.selecteds = [...this.item.value];
     }
   }
