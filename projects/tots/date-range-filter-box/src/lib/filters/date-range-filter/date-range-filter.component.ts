@@ -35,13 +35,11 @@ export class TotsDateRangeFilterComponent extends TotsFilterBaseComponent implem
 
   override loadInput() {
     this.range.valueChanges.subscribe(val => {
-      if (val.start && val.end) {
-        this.item.value = {
-          min: moment(val.start).startOf('day'),
-          max: moment(val.end).endOf('day')
-        };
-        this.onChange();
-      }
+      // An incomplete or cleared range is not a value, the previous one must not stay applied
+      this.item.value = val.start && val.end
+        ? { min: moment(val.start).startOf('day'), max: moment(val.end).endOf('day') }
+        : undefined;
+      this.onChange();
     });
   }
 }
