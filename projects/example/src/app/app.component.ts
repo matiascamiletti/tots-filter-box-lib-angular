@@ -7,7 +7,7 @@ import { TotsDateRangeFilterComponent } from 'projects/tots/date-range-filter-bo
 import { BetweenNumberFilterComponent } from 'projects/tots/filter-box/src/lib/filters/between-number-filter/between-number-filter.component';
 import { MultiSelectObsFilterComponent } from 'projects/tots/filter-box/src/lib/filters/multi-select-obs-filter/multi-select-obs-filter.component';
 import { Observable, of } from 'rxjs';
-import * as moment from 'moment';
+import moment from 'moment';
 
 @Component({
   selector: 'app-root',
