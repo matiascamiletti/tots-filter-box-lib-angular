@@ -37,7 +37,7 @@
 
         </div>
 
-			@for (filter of actives; track $index) {
+			@for (filter of actives; track trackSelectedFilter(filter)) {
 				<div class="filter">
 					<div class="tots-simulated-select filter-selected">
 						{{filter.filter.title}}

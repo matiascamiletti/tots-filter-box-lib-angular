@@ -19,6 +19,7 @@ import {
   TotsFilterBoxDefaultConfig,
 } from '../../entities/tots-filter-box-default-config';
 import { ThemePalette } from '@angular/material/core';
+import { TotsFilterValueHelper } from '../../helpers/tots-filter-value.helper';
 
 @Component({
   selector: 'tots-filter-box',
@@ -58,49 +59,30 @@ export class TotsFilterBoxComponent implements OnInit {
    * ]);
    */
   public applyFilters(filters: Array<{ title: string, value: any }>) {
-    // Clear current active filters
-    this.actives = [];
-    this.appliedFilters = [];
-
-    // Apply each filter
-    filters.forEach(filterToApply => {
+    const selectedFilters = filters.reduce<TotsItemSelectedFilter[]>((selected, filterToApply) => {
       const configFilter = this.config.filters.find(f => f.title === filterToApply.title);
-      if (configFilter) {
-        // Update value in configuration
-        configFilter.value = filterToApply.value;
-        
-        // Create active filter
-        const selectedFilter: TotsItemSelectedFilter = {
-          filter: { ...configFilter }, // Clone filter to avoid references
-          conditional: 0,
-          value: filterToApply.value
-        };
-
-        // Add to active filters
-        this.actives.push(selectedFilter);
-        this.appliedFilters.push(selectedFilter);
+      if (!configFilter || this.isFilterIncluded(selected, configFilter)) {
+        return selected;
       }
-    });
 
-    // Emit apply filters event
-    this.apply.emit(this.actives);
+      // Update value in configuration
+      configFilter.value = filterToApply.value;
+
+      return [...selected, this.createSelectedFilter(configFilter, filterToApply.value)];
+    }, []);
+
+    this.commitFilters(selectedFilters);
   }
 
   private initializePresetFilters() {
-    if (this.config && this.config.filters) {
-      const presetsFilters = this.config.filters.filter(filter => filter.value !== undefined);
-      presetsFilters.forEach(filter => {
-        if (!this.filterAlreadyApplied(filter)) {
-          const selectedFilter: TotsItemSelectedFilter = { 
-            filter: { ...filter }, // Clonamos el filtro para evitar referencias
-            conditional: 0,
-            value: filter.value 
-          };
-          this.actives.push(selectedFilter);
-          this.appliedFilters.push(selectedFilter);
-        }
-      });
-    }
+    const presetsFilters = (this.config?.filters ?? []).filter(filter => filter.value !== undefined);
+
+    this.actives = presetsFilters.reduce<TotsItemSelectedFilter[]>((selected, filter) => {
+      return this.isFilterIncluded(selected, filter)
+        ? selected
+        : [...selected, this.createSelectedFilter(filter, filter.value)];
+    }, []);
+    this.appliedFilters = this.cloneFilters(this.getValidFilters(this.actives));
   }
 
   protected get icon(): string | undefined {
@@ -137,64 +119,100 @@ export class TotsFilterBoxComponent implements OnInit {
   }
 
   onApplyFilters() {
-    this.apply.emit(this.actives);
-    this.appliedFilters = this.getValidFilters(this.actives);
+    this.commitFilters(this.actives);
     this.filterMainButton.closeMenu();
   }
 
-  private getValidFilters(filters: TotsItemSelectedFilter[]): TotsItemSelectedFilter[] {
-    return filters.filter(filter => {
-      if (filter.value === undefined || filter.value === null) return false;
-      return Object.values(filter.value).some(val => val !== undefined && val !== null);
-    });
-  }
-
   /**
-   * Indicates if there is at least one filter with a valid value
+   * Indicates if there is something to apply: a filter with a valid value,
+   * or applied filters that were removed or emptied
    */
   public get canApplyFilters(): boolean {
-    return this.getValidFilters(this.actives).length > 0;
+    return this.getValidFilters(this.actives).length > 0 || this.appliedFilters.length > 0;
   }
 
   onClearFilters() {
-    this.hasChange = true;
     this.actives = [];
-    this.appliedFilters = [...this.actives];
     this.onApplyFilters();
   }
 
   onAddFilter(filter: TotsItemFilter): void {
-    if (!this.filterAlreadyApplied(filter)) {
-      this.hasChange = true;
-      const selectedFilter: TotsItemSelectedFilter = {
-        filter: { ...filter }, // Clonamos el filtro para evitar referencias
-        conditional: 0,
-        value: filter.value
-      };
-      this.actives.push(selectedFilter);
-      this.addFilterButton.closeMenu();
+    if (this.filterAlreadyApplied(filter)) {
+      return;
     }
+
+    this.hasChange = true;
+    this.actives = [...this.actives, this.createSelectedFilter(filter, filter.value)];
+    this.addFilterButton.closeMenu();
   }
 
-  filterAlreadyApplied(filter: TotsItemFilter) {
-    return this.actives.some(active => active.filter.title === filter.title);
+  filterAlreadyApplied(filter: TotsItemFilter): boolean {
+    return this.isFilterIncluded(this.actives, filter);
   }
 
   onRemoveFilter(index: number) {
     this.hasChange = true;
-    this.actives.splice(index, 1);
+    this.actives = this.actives.filter((_, activeIndex) => activeIndex !== index);
   }
 
   onChange() {
     this.hasChange = true;
   }
 
+  /**
+   * Each row belongs to its selected filter, not to its position in the list.
+   * A discarded draft is replaced by a new object, so its row is rebuilt from the applied value.
+   */
+  protected trackSelectedFilter(selected: TotsItemSelectedFilter): TotsItemSelectedFilter {
+    return selected;
+  }
+
+  /**
+   * Discards the changes that were not applied
+   */
   reset(): void {
-    if (!this.appliedFilters.length) {
-      this.hasChange = false;
-      this.actives = [];
+    if (!this.hasChange) {
+      return;
     }
 
-    this.actives = [...this.appliedFilters];
+    this.actives = this.cloneFilters(this.appliedFilters);
+    this.hasChange = false;
+  }
+
+  /**
+   * Keeps only the filters with a value as the applied ones and emits them.
+   * The applied and emitted filters are copies, so editing a filter in the panel
+   * does not change them until the filters are applied again.
+   */
+  private commitFilters(filters: TotsItemSelectedFilter[]): void {
+    this.actives = this.getValidFilters(filters);
+    this.appliedFilters = this.cloneFilters(this.actives);
+    this.hasChange = false;
+    this.apply.emit(this.cloneFilters(this.appliedFilters));
+  }
+
+  private getValidFilters(filters: TotsItemSelectedFilter[]): TotsItemSelectedFilter[] {
+    return filters.filter(selected => TotsFilterValueHelper.hasValue(selected.value));
+  }
+
+  private cloneFilters(filters: TotsItemSelectedFilter[]): TotsItemSelectedFilter[] {
+    return filters.map(selected => ({
+      ...selected,
+      filter: { ...selected.filter },
+      value: TotsFilterValueHelper.clone(selected.value),
+    }));
+  }
+
+  private createSelectedFilter(filter: TotsItemFilter, value: unknown): TotsItemSelectedFilter {
+    return {
+      filter: { ...filter }, // Clonamos el filtro para evitar referencias
+      conditional: 0,
+      value: TotsFilterValueHelper.clone(value),
+    };
+  }
+
+  /** Only one filter per type is allowed, the title identifies the type */
+  private isFilterIncluded(filters: TotsItemSelectedFilter[], filter: TotsItemFilter): boolean {
+    return filters.some(selected => selected.filter.title === filter.title);
   }
 }
