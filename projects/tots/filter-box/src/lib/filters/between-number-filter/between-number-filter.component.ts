@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsFilterBaseComponent } from '../tots-filter-base.component';
 import { UntypedFormControl } from '@angular/forms';
 
@@ -6,6 +6,7 @@ import { UntypedFormControl } from '@angular/forms';
   selector: 'lib-between-number-filter',
   templateUrl: './between-number-filter.component.html',
   styleUrls: ['./between-number-filter.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class BetweenNumberFilterComponent extends TotsFilterBaseComponent implements OnInit {

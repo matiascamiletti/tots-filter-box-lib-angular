@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 import { TotsFilterBaseComponent } from '@tots/filter-box';
 import moment from 'moment';
@@ -7,6 +7,7 @@ import moment from 'moment';
   selector: 'tots-date-range-filter',
   templateUrl: './date-range-filter.component.html',
   styleUrls: ['./date-range-filter.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TotsDateRangeFilterComponent extends TotsFilterBaseComponent implements OnInit {

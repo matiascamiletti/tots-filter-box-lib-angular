@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 /** Tots Libraries */
 import { TotsUsersSelectorMenuConfig } from '@tots/users-selector-menu';
@@ -9,6 +9,7 @@ import { TotsFilterBaseComponent } from '../tots-filter-base.component';
   selector: 'tots-multi-users-filter',
   templateUrl: './multi-users-filter.component.html',
   styleUrls: ['./multi-users-filter.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MultiUsersFilterComponent extends TotsFilterBaseComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewContainerRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { TotsItemSelectedFilter } from '../../entities/tots-item-filter';
 import { TotsFilterBaseComponent } from '../tots-filter-base.component';
 
@@ -6,6 +6,7 @@ import { TotsFilterBaseComponent } from '../tots-filter-base.component';
   selector: 'tots-print-filter',
   templateUrl: './print-filter.component.html',
   styleUrls: ['./print-filter.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PrintFilterComponent implements OnInit {

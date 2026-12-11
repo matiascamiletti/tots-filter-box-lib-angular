@@ -7,6 +7,7 @@ import {
   Output,
   ViewChild,
   ViewEncapsulation,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { MatMenuTrigger } from '@angular/material/menu';
 import { TotsFilterBoxConfig } from '../../entities/tots-filter-box-config';
@@ -26,6 +27,7 @@ import { TotsFilterValueHelper } from '../../helpers/tots-filter-value.helper';
   templateUrl: './tots-filter-box.component.html',
   styleUrls: ['./tots-filter-box.component.scss'],
   encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TotsFilterBoxComponent implements OnInit {
