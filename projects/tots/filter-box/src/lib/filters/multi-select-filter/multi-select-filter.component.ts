@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TotsFilterBaseComponent } from '../tots-filter-base.component';
 import { TotsSearchMenuConfig } from '@tots/filter-menu';
 
@@ -6,6 +6,7 @@ import { TotsSearchMenuConfig } from '@tots/filter-menu';
   selector: 'tots-multi-select-filter',
   templateUrl: './multi-select-filter.component.html',
   styleUrls: ['./multi-select-filter.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MultiSelectFilterComponent extends TotsFilterBaseComponent implements OnInit {

@@ -1,11 +1,11 @@
 {
   "name": "@tots/date-range-filter-box",
-  "version": "21.0.2",
+  "version": "22.0.0",
   "peerDependencies": {
-    "@angular/common": "^21.2.0",
-    "@angular/core": "^21.2.0",
-    "@tots/filter-box": "^21.0.0",
-    "@angular/material-moment-adapter": "^21.2.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "@tots/filter-box": "^22.0.0",
+    "@angular/material-moment-adapter": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.8.0"

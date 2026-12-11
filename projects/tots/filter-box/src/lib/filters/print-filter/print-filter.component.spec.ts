@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TotsItemSelectedFilter } from '../../entities/tots-item-filter';
@@ -9,6 +9,7 @@ import { PrintFilterComponent } from './print-filter.component';
 @Component({
   selector: 'tots-test-custom-filter',
   template: '<span>custom</span>',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 class CustomFilterComponent {

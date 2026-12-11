@@ -1,10 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from "@angular/core";
 import { UntypedFormControl } from "@angular/forms";
 import { Subject } from "rxjs";
 import { TotsItemSelectedFilter } from "../entities/tots-item-filter";
 
 @Component({
     selector: 'tots-base-column',
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: ''
 })
 export class TotsFilterBaseComponent implements OnInit {

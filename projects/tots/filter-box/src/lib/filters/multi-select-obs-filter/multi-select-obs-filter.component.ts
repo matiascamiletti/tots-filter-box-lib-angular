@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TotsFilterBaseComponent } from '../tots-filter-base.component';
 import { SearchMenuComponent, TotsSearchMenuConfig } from '@tots/filter-menu';
 
@@ -6,6 +6,7 @@ import { SearchMenuComponent, TotsSearchMenuConfig } from '@tots/filter-menu';
   selector: 'lib-multi-select-obs-filter',
   templateUrl: './multi-select-obs-filter.component.html',
   styleUrls: ['./multi-select-obs-filter.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class MultiSelectObsFilterComponent extends TotsFilterBaseComponent {

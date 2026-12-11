@@ -3,17 +3,19 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
+      "projects/*": [
+        "./projects/*"
+      ],
       "@tots/date-range-filter-box": [
-        "dist/tots/date-range-filter-box"
+        "./dist/tots/date-range-filter-box"
       ],
       "@tots/filter-box": [
-        "dist/tots/filter-box"
+        "./dist/tots/filter-box"
       ],
       "@tots/filter-menu": [
-        "dist/tots/filter-menu"
+        "./dist/tots/filter-menu"
       ]
     },
-    "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,
     "strict": true,
@@ -23,7 +25,6 @@
     "noFallthroughCasesInSwitch": true,
     "sourceMap": true,
     "declaration": false,
-    "downlevelIteration": true,
     "experimentalDecorators": true,
     "moduleResolution": "bundler",
     "importHelpers": true,
